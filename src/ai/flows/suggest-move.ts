@@ -42,10 +42,7 @@ const prompt = ai.definePrompt({
   output: {schema: SuggestMoveOutputSchema},
   prompt: `You are an expert Tic-Tac-Toe player. Given the current board state and the player whose turn it is, suggest the best move for the player. Explain your reasoning.
 
-Board:
-{{#each board}}
-{{this}}{{#if @index == 2 || @index == 5}}
-{{/if}}{{#if @index < 8}}, {{/if}}{{/each}}
+Board (0-8 indices): [{{#each board}}'{{this}}'{{#unless @last}}, {{/unless}}{{/each}}]
 
 Player: {{{player}}}
 
