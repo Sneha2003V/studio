@@ -17,7 +17,7 @@ App: Noughts & Crosses AI: tic-tac-toe against a Gemini opponent. Made with Fire
       can break the app, so test it after
 - [x] Secret scan in CI: `security.yml` runs gitleaks; `.env*` files are kept out by `.gitignore`
 - [ ] Logging: none beyond Next.js's own
-- [ ] README: still the Firebase Studio starter text
+- [x] README: what it does, how the code is laid out, how to run it, tech used
 - [ ] `next.config.ts` hides type and lint errors during the build (`ignoreBuildErrors`, `ignoreDuringBuilds`)
 
 ## 2. Web app
