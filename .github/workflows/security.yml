@@ -1,0 +1,38 @@
+# Safety checks that run on every push, and again every Monday morning,
+# because a package that was safe last week can get a new security warning.
+#
+# secrets:      looks through the files for passwords, API keys and tokens.
+# dependencies: checks the packages the app ships (not dev tools) against the public list of known
+#               security problems (npm audit). It fails on high or critical problems. The fix is
+#               usually `npm audit fix`, or raising the version in package.json for a bigger update.
+name: security
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "30 3 * * 1"   # Mondays 03:30 UTC = 09:00 in India
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan the files for keys and passwords (gitleaks)
+        run: |
+          docker run --rm -v "$PWD:/repo" zricethezav/gitleaks:v8.18.4 \
+            detect --no-git --source=/repo --redact --verbose
+
+  dependencies:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Check the app's packages for known security problems
+        run: npm audit --package-lock-only --omit=dev --audit-level=high

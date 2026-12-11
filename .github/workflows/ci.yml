@@ -1,0 +1,37 @@
+# Builds the app and checks its TypeScript types on every push.
+# next.config.ts tells `next build` to ignore type errors, so the type check runs as its own job:
+# the build can pass while the type check shows errors that the build hid.
+name: ci
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Build
+        run: npm run build
+        env:
+          GEMINI_API_KEY: ci-placeholder   # the build never calls the model; this only stops a missing-key error
+
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
