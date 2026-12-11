@@ -3,8 +3,9 @@
 #
 # secrets:      looks through the files for passwords, API keys and tokens.
 # dependencies: checks the packages the app ships (not dev tools) against the public list of known
-#               security problems (npm audit). It fails on high or critical problems. The fix is
-#               usually `npm audit fix`, or raising the version in package.json for a bigger update.
+#               security problems (npm audit). It fails on high or critical problems, except ones
+#               accepted in .github/security-exceptions.json with a reason and a review date.
+#               The fix is usually `npm audit fix`, or raising the version in package.json.
 name: security
 
 on:
@@ -35,4 +36,8 @@ jobs:
         with:
           node-version: "20"
       - name: Check the app's packages for known security problems
-        run: npm audit --package-lock-only --omit=dev --audit-level=high
+        # Fails on any high or critical problem, unless .github/security-exceptions.json
+        # accepts that exact advisory with a reason and a review date.
+        run: |
+          npm audit --package-lock-only --omit=dev --json > audit.json || true
+          python3 .github/scripts/npm_audit_gate.py audit.json .github/security-exceptions.json

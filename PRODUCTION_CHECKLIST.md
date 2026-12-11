@@ -12,9 +12,11 @@ App: Noughts & Crosses AI: tic-tac-toe against a Gemini opponent. Made with Fire
 - [ ] Smoke test: CI only builds the app; nothing starts it and loads a page yet
 - [ ] Regression tests: none yet
 - [x] Dependency audit in CI: `security.yml` runs `npm audit` every push and every Monday
-- [ ] Known security problems: on 11 Dec 2026 npm audit found 55 (6 critical, 22 high), so the security check
-      is red. `npm audit fix` fixes most; Next.js 15.3.3 needs a bigger update (`npm audit fix --force`), which
-      can break the app, so test it after
+- [x] Known security problems: on 11 Dec 2026 npm audit found 55 (6 critical, 22 high). Next.js went from
+      15.3.3 to 15.5.29, Genkit to 1.45, the unused `firebase` package was removed, and postcss and the optional
+      Firebase peer are pinned to fixed versions. Now 0 critical. Two high advisories have no fix yet because
+      Genkit still needs zod 3 and OpenTelemetry 1.x; they are accepted in `.github/security-exceptions.json`
+      until 11 Mar 2027, and the check fails if they are not reviewed by then
 - [x] Secret scan in CI: `security.yml` runs gitleaks; `.env*` files are kept out by `.gitignore`
 - [ ] Logging: none beyond Next.js's own
 - [x] README: what it does, how the code is laid out, how to run it, tech used

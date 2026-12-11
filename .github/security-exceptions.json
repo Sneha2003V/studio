@@ -1,0 +1,12 @@
+{
+  "GHSA-mrhx-c7xc-m3w5": {
+    "package": "zod",
+    "reason": "Fixed only in zod 4. Genkit, Google's AI library this app needs, still requires zod 3, so no safe upgrade exists yet. Risk: a very large crafted input can use a lot of memory (denial of service). Check for a Genkit release that supports zod 4.",
+    "review_by": "2027-03-11"
+  },
+  "GHSA-45rx-2jwx-cxfr": {
+    "package": "@opentelemetry/propagator-jaeger",
+    "reason": "Fixed only in OpenTelemetry 2.9, but Genkit pins OpenTelemetry 1.25. The Jaeger header reader only runs if OTEL_PROPAGATORS includes jaeger; this app never sets it. Check for a Genkit release on OpenTelemetry 2.x.",
+    "review_by": "2027-03-11"
+  }
+}
